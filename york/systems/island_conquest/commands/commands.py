@@ -1,6 +1,7 @@
 import discord
 from discord import app_commands
 import mycord
+import random
 
 db = mycord.DB()
 
@@ -19,6 +20,17 @@ db.create_table(
     """
     guild_id INTEGER PRIMARY KEY,
     forum_id INTEGER
+    """
+)
+db.create_table(
+    "troops",
+    """
+    user_id INTEGER,
+    guild_id INTEGER,
+    total_troops INTEGER DEFAULT 0,
+    attacking_troops INTEGER DEFAULT 0,
+    defending_troops INTEGER DEFAULT 0,
+    PRIMARY KEY(user_id, guild_id)
     """
 )
 
@@ -88,6 +100,20 @@ async def setup_island_forum(interaction: discord.Interaction, guild: discord.Gu
 
     return forum, post
 
+def get_troops(user: discord.Member, guild: discord.Guild):
+    troops = db.fetchone(
+        "troops",
+        "user_id = ? AND guild_id = ?",
+        (user.id, guild.id)
+    )
+    return troops
+
+def add_troops(user: discord.Member, guild: discord.Guild, amount: int):
+    db.update(
+        "troops",
+        ""
+    )
+
 #-----------COMMANDS------------
 conquest_commands = app_commands.Group(
     name="conquest",
@@ -137,6 +163,14 @@ async def create_profile(
         "Your island has been created!\n"
         f"{post.mention}"
     )
+
+@conquest_commands.command(
+    name="troops_dice",
+    description="roll the dice to requite random amount of troops"
+)
+async def troops_dice(interaction: discord.Interaction):
+    
+
 
 def setup(bot):
     bot.tree.add_command(conquest_commands)
