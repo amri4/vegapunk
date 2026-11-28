@@ -163,7 +163,7 @@ conquest_commands = app_commands.Group(
 
 @conquest_commands.command(
     name="create_island",
-    description="create your island conquest profile"
+    description="create your island"
 )
 async def create_island(
     interaction: discord.Interaction,
