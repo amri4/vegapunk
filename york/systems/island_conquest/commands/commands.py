@@ -127,13 +127,12 @@ async def create_profile(
             ephemeral=True
         )
         return
+    forum, post = await setup_island_forum(interaction, interaction.guild, island_name)
     db.insert(
         "profiles",
         "user_id, guild_id, island_name",
         (interaction.user.id, interaction.guild.id, island_name)
     )
-    forum, post = await setup_island_forum(interaction, interaction.guild, island_name)
-
     await interaction.followup.send(
         "Your island has been created!\n"
         f"{post.mention}"
