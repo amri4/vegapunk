@@ -7,7 +7,6 @@ tips = [
     "'/conquest troops_dice' to recuite more soldiers",
     "'/conquest troops' to see your troops info"
 ]
-tips = random.choice(tips)
 
 db = mycord.DB()
 
@@ -244,7 +243,7 @@ async def troops_dice(interaction: discord.Interaction):
         description=f"**+{amount} soldiers** added to your troops.",
         color=discord.Color.green()
     )
-    embed.set_footer(text=f"Tip: {tips}")
+    embed.set_footer(text=f"Tip: {random.choice(tips)}")
     await interaction.response.send_message(embed=embed)
 
 @troops_dice.error
@@ -264,6 +263,12 @@ async def my_troops(interaction: discord.Interaction):
         "user_id = ? AND guild_id = ?",
         (interaction.user.id, interaction.guild.id)
     )
+    if not troops:
+        await interaction.response.send_message(
+            "You don't have a troop record!",
+            ephemeral=True
+        )
+        return
     attacking_troops = troops[3]
     defending_troops = troops[4]
     total_troops = troops[2]
@@ -280,8 +285,9 @@ async def my_troops(interaction: discord.Interaction):
             f"**Unassigned troops**: {unassigned_troops} soldiers"
         )
     )
-    embed.set_footer(text=f"Tip: {tips}")
-    
+    embed.set_footer(text=f"Tip: {random.choice(tips)}")
+
+    await interaction.response.send_message(embed=embed)
 
 def setup(bot):
     bot.tree.add_command(conquest_commands)
