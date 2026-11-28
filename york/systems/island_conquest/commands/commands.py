@@ -295,5 +295,32 @@ async def my_troops(interaction: discord.Interaction):
 
     await interaction.response.send_message(embed=embed)
 
+@conquest_commands.command(
+    name="distribute_troops",
+    description="distribute troops to defence/attack"
+)
+@app_commands.choices(
+    state=[
+        app_commands.Choice(name="attacking troops", value="attack"),
+        app_commands.Choice(name="defending troops", value="defence")
+    ]
+)
+async def distribute_troops(interaction: discord.Interaction, state: app_commands.Choice[str], amount: int):
+    try:
+        if amount >= 0:
+            await interaction.response.send_message("Amount of soldiers can't be equal or less than zero")
+            return
+        state = attacking_troops if state.value == "attack" else defending_troops
+        db.update(
+            "troops",
+            f"{state} = {state} + ?",
+            "user_id = ? AND guild_id = ?",
+            (interaction.user.id, interaction.guild.id, amount)
+        )
+        await interaction.response.send_message(f"{amount:,} troops added to **{state.name}**")
+
+    except Exception as error:
+        await send_error(interaction, error)
+
 def setup(bot):
     bot.tree.add_command(conquest_commands)
