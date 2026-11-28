@@ -134,9 +134,8 @@ async def add_troops(user_id: int, guild_id: int, troop_type: str, amount: int):
     db.update(
         "troops",
         f"{troop_type} = {troop_type} + ?",
-        (amount,),
         "user_id = ? AND guild_id = ?",
-        (user_id, guild_id)
+        (amount, user_id, guild_id)
     )
 
 async def is_own_island(interaction: discord.Interaction):
