@@ -2,6 +2,7 @@ import discord
 from discord import app_commands
 import mycord
 import random
+from utils.error_handler import send_error
 
 tips = [
     "'/conquest troops_dice' to recuite more soldiers",
@@ -169,62 +170,65 @@ async def create_island(
     interaction: discord.Interaction,
     island_name: str
 ):
-    await interaction.response.defer(ephemeral=True)
+    try:
+        await interaction.response.defer(ephemeral=True)
+        
+        player_exists = db.exists(
+            "profiles",
+            "user_id = ? AND guild_id = ?",
+            (interaction.user.id, interaction.guild.id)
+        )
     
-    player_exists = db.exists(
-        "profiles",
-        "user_id = ? AND guild_id = ?",
-        (interaction.user.id, interaction.guild.id)
-    )
-
-    island_exists = db.exists(
-        "profiles",
-        "island_name = ? COLLATE NOCASE AND guild_id = ?",
-        (island_name, interaction.guild.id)
-    )
-    if player_exists:
+        island_exists = db.exists(
+            "profiles",
+            "island_name = ? COLLATE NOCASE AND guild_id = ?",
+            (island_name, interaction.guild.id)
+        )
+        if player_exists:
+            await interaction.followup.send(
+                "You already have a profile",
+                ephemeral=True
+            )
+            return
+        if island_exists:
+            await interaction.followup.send(
+                "This island already exists, try another name",
+                ephemeral=True
+            )
+            return
+        
+        category, channel = await setup_island_category(
+            interaction.guild,
+            interaction.user,
+            island_name
+        )
+        
+        db.insert(
+            "profiles",
+            "user_id, guild_id, island_name, channel_id",
+            (
+                interaction.user.id,
+                interaction.guild.id,
+                island_name,
+                channel.id
+            )
+        )
+        
+        # Create troop record
+        db.insert(
+            "troops",
+            "user_id, guild_id",
+            (
+                interaction.user.id,
+                interaction.guild.id
+            )
+        )
+        
         await interaction.followup.send(
-            "You already have a profile",
-            ephemeral=True
+            f"Your island has been created! 🏝️\n{channel.mention}"
         )
-        return
-    if island_exists:
-        await interaction.followup.send(
-            "This island already exists, try another name",
-            ephemeral=True
-        )
-        return
-    
-    category, channel = await setup_island_category(
-        interaction.guild,
-        interaction.user,
-        island_name
-    )
-    
-    db.insert(
-        "profiles",
-        "user_id, guild_id, island_name, channel_id",
-        (
-            interaction.user.id,
-            interaction.guild.id,
-            island_name,
-            channel.id
-        )
-    )
-    
-    # Create troop record
-    db.insert(
-        "troops",
-        "user_id, guild_id",
-        (
-            interaction.user.id,
-            interaction.guild.id
-        )
-    )
-    
-    await interaction.followup.send(
-        f"Your island has been created! 🏝️\n{channel.mention}"
-    )
+    except Exception as error:
+        await send_error(interaction, error)
 
 @conquest_commands.command(
     name="troops_dice",
