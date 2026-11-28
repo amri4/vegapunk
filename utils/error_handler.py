@@ -1,11 +1,21 @@
 import discord
+import traceback
 
 
 async def send_error(
     interaction: discord.Interaction,
     error: Exception
 ):
-    message = "An unexpected error occurred. Please try again."
+    error_text = "".join(
+        traceback.format_exception(
+            type(error),
+            error,
+            error.__traceback__
+        )
+    )
+
+    # Discord messages have a 2000-character limit
+    message = f"```py\n{error_text[-1900:]}\n```"
 
     if interaction.response.is_done():
         await interaction.followup.send(
@@ -17,6 +27,3 @@ async def send_error(
             message,
             ephemeral=True
         )
-
-    # Print the actual error for debugging
-    print(f"[ERROR] {type(error).__name__}: {error}")
