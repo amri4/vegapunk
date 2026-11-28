@@ -318,7 +318,6 @@ async def distribute_troops(interaction: discord.Interaction, state: app_command
             (interaction.user.id, interaction.guild.id, amount)
         )
         await interaction.response.send_message(f"{amount:,} troops added to **{state.name}**")
-
     except Exception as error:
         await send_error(interaction, error)
 
