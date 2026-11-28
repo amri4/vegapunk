@@ -238,17 +238,20 @@ async def create_island(
     1, 120, key=lambda interaction: interaction.user.id
 )
 async def troops_dice(interaction: discord.Interaction):
-    if not await is_own_island(interaction):
-        return
-    amount = random.randint(10, 100)
-    await add_troops(interaction.user.id, interaction.guild.id,"total_troops", amount)
-    embed = discord.Embed(
-        title="TROOPS ADDED",
-        description=f"**+{amount} soldiers** added to your troops.",
-        color=discord.Color.green()
-    )
-    embed.set_footer(text=f"Tip: {random.choice(tips)}")
-    await interaction.response.send_message(embed=embed)
+    try:
+        if not await is_own_island(interaction):
+            return
+        amount = random.randint(10, 100)
+        await add_troops(interaction.user.id, interaction.guild.id,"total_troops", amount)
+        embed = discord.Embed(
+            title="TROOPS ADDED",
+            description=f"**+{amount} soldiers** added to your troops.",
+            color=discord.Color.green()
+        )
+        embed.set_footer(text=f"Tip: {random.choice(tips)}")
+        await interaction.response.send_message(embed=embed)
+    except Exception as error:
+        await send_error(interaction, error)
 
 @troops_dice.error
 async def troops_dice_error(interaction: discord.Interaction, error: app_commands.AppCommandError):
