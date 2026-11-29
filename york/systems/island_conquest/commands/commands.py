@@ -307,7 +307,7 @@ async def my_troops(interaction: discord.Interaction):
 )
 async def distribute_troops(interaction: discord.Interaction, state: app_commands.Choice[str], amount: int):
     try:
-        if amount >= 0:
+        if amount <= 0:
             await interaction.response.send_message("Amount of soldiers can't be equal or less than zero")
             return
         state = attacking_troops if state.value == "attack" else defending_troops
