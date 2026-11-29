@@ -287,7 +287,7 @@ async def my_troops(interaction: discord.Interaction):
         description=(
             f"**Total troops**: {total_troops} soldiers\n"
             f"**Attacking troops**: {attacking_troops} soldiers\n"
-            f"**Defenfing troops**: {defending_troops} soldiers\n"
+            f"**Defending troops**: {defending_troops} soldiers\n"
             f"**Unassigned troops**: {unassigned_troops} soldiers"
         )
     )
@@ -310,14 +310,15 @@ async def distribute_troops(interaction: discord.Interaction, state: app_command
         if amount <= 0:
             await interaction.response.send_message("Amount of soldiers can't be equal or less than zero")
             return
-        state = "attacking_troops" if state.value == "attack" else "defending_troops"
+            attack = state.value == "attack"
+        state = "attacking_troops" if attack else "defending_troops"
         db.update(
             "troops",
             f"{state} = {state} + ?",
             "user_id = ? AND guild_id = ?",
             (interaction.user.id, interaction.guild.id, amount)
         )
-        await interaction.response.send_message(f"{amount:,} troops added to **{state.name}**")
+        await interaction.response.send_message(f"{amount:,} troops added to **{'attacking troops' if attack else 'defending troops'}**")
     except Exception as error:
         await send_error(interaction, error)
 
