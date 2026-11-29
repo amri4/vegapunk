@@ -310,7 +310,7 @@ async def distribute_troops(interaction: discord.Interaction, state: app_command
         if amount <= 0:
             await interaction.response.send_message("Amount of soldiers can't be equal or less than zero")
             return
-        state = attacking_troops if state.value == "attack" else defending_troops
+        state = "attacking_troops" if state.value == "attack" else "defending_troops"
         db.update(
             "troops",
             f"{state} = {state} + ?",
