@@ -73,7 +73,7 @@ db.create_table(
 # =========================================================
 
 STAFF_RANKS = {
-    "Head Administrator": 5,
+    "Head Adminstrator": 5,
     "Administrator": 4,
     "Senior Moderator": 3,
     "Moderator": 2,
