@@ -123,20 +123,85 @@ def get_troops(user: discord.Member, guild: discord.Guild):
     )
     return troops
 
-async def add_troops(user_id: int, guild_id: int, troop_type: str, amount: int):
-    allowed_types = (
-        "total_troops",
-        "attacking_troops",
-        "defending_troops"
+async def add_troops(
+    user_id: int,
+    guild_id: int,
+    troop_type1: str,
+    amount1: int,
+    troop_type2: str = None,
+    amount2: int = 0
+):
+    allowed_types = {
+        "total_troops": 2,
+        "attacking_troops": 3,
+        "defending_troops": 4
+    }
+
+    # Validate troop types
+    if troop_type1 not in allowed_types:
+        raise ValueError("Invalid first troop type")
+
+    if troop_type2 and troop_type2 not in allowed_types:
+        raise ValueError("Invalid second troop type")
+
+    if troop_type2 == troop_type1:
+        raise ValueError("Troop types must be different")
+
+    # Get current troops
+    current = db.fetchone(
+        "troops",
+        "user_id = ? AND guild_id = ?",
+        (user_id, guild_id)
     )
-    if troop_type not in allowed_types:
-        raise ValueError("Invalid troop type")
+
+    if not current:
+        raise ValueError("Troop record not found")
+
+    # Calculate new values
+    new_troops = {
+        troop: current[index]
+        for troop, index in allowed_types.items()
+    }
+
+    new_troops[troop_type1] += amount1
+
+    if troop_type2:
+        new_troops[troop_type2] += amount2
+
+    # Prevent negative values
+    for troop in new_troops:
+        new_troops[troop] = max(0, new_troops[troop])
+
+    # Prevent invalid distribution
+    assigned = (
+        new_troops["attacking_troops"] +
+        new_troops["defending_troops"]
+    )
+
+    if assigned > new_troops["total_troops"]:
+        raise ValueError(
+            "Assigned troops cannot exceed total troops"
+        )
+
+    # Update database
     db.update(
         "troops",
-        f"{troop_type} = {troop_type} + ?",
+        """
+        total_troops = ?,
+        attacking_troops = ?,
+        defending_troops = ?
+        """,
         "user_id = ? AND guild_id = ?",
-        (amount, user_id, guild_id)
+        (
+            new_troops["total_troops"],
+            new_troops["attacking_troops"],
+            new_troops["defending_troops"],
+            user_id,
+            guild_id
+        )
     )
+
+    return True
 
 async def is_own_island(interaction: discord.Interaction):
 
