@@ -312,12 +312,7 @@ async def distribute_troops(interaction: discord.Interaction, state: app_command
             return
         attack = state.value == "attack"
         state = "attacking_troops" if attack else "defending_troops"
-        db.update(
-            "troops",
-            f"{state} = {state} + ?",
-            "user_id = ? AND guild_id = ?",
-            (interaction.user.id, interaction.guild.id, amount)
-        )
+        await add_troops(interaction.user.id, interaction.guild.id, state, amount)
         await interaction.response.send_message(f"{amount:,} troops added to **{'attacking troops' if attack else 'defending troops'}**")
     except Exception as error:
         await send_error(interaction, error)
