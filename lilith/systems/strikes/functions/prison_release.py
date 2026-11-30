@@ -41,5 +41,5 @@ async def prison_release_loop(bot):
         await asyncio.sleep(60)
 
 
-def setup(bot):
-    bot.loop.create_task(prison_release_loop(bot))
+async def setup(bot):
+    asyncio.create_task(prison_release_loop(bot))
