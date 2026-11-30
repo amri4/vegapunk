@@ -22,8 +22,8 @@ async def give_berries(
             return
         
         add_berries(
-            member.id,
             interaction.guild.id,
+            member.id,
             amount
         )
         await interaction.response.send_message(
