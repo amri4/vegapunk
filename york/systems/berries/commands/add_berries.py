@@ -21,7 +21,7 @@ async def give_berries(
             )
             return
         
-        await add_berries(
+        add_berries(
             member.id,
             interaction.guild.id,
             amount
