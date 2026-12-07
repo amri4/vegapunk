@@ -8,7 +8,7 @@ class SquareButton(discord.ui.Button):
 
     def __init__(self, position):
         super().__init__(
-            label=" ",
+            label=str(position + 1),
             style=discord.ButtonStyle.secondary,
             row=position // 3
         )
