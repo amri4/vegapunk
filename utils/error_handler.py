@@ -1,5 +1,7 @@
+
 import discord
 import traceback
+import io
 
 ERROR_GUILD_ID = 1389815304137478216
 ERROR_CHANNEL_ID = 1539004615276888094
@@ -19,6 +21,7 @@ async def send_error(
     if not isinstance(channel, discord.TextChannel):
         return
 
+    # Get the complete traceback
     error_text = "".join(
         traceback.format_exception(
             type(error),
@@ -27,6 +30,7 @@ async def send_error(
         )
     )
 
+    # Create error embed
     embed = discord.Embed(
         title="Command Error",
         description=(
@@ -38,16 +42,36 @@ async def send_error(
     )
 
     embed.add_field(
-        name="Traceback",
-        value=f"```py\n{error_text[-1000:]}\n```",
+        name="Error",
+        value=f"```py\n{str(error)[:1000]}\n```",
         inline=False
     )
 
-    await channel.send(embed=embed)
+    # Create traceback attachment
+    file = discord.File(
+        fp=io.BytesIO(error_text.encode("utf-8")),
+        filename="error_traceback.txt"
+    )
 
-    message = "Something went wrong. The error has been reported."
+    # Send error report
+    await channel.send(
+        embed=embed,
+        file=file
+    )
+
+    # Notify the user
+    message = (
+        "Something went wrong. "
+        "The error has been reported."
+    )
 
     if interaction.response.is_done():
-        await interaction.followup.send(message, ephemeral=True)
+        await interaction.followup.send(
+            message,
+            ephemeral=True
+        )
     else:
-        await interaction.response.send_message(message, ephemeral=True)
+        await interaction.response.send_message(
+            message,
+            ephemeral=True
+        )
