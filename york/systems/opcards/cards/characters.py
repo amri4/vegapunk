@@ -3,19 +3,19 @@ import glob
 import json
 
 
-self.characters = {}
+characters = {}
 files = glob.glob("systems/opcards/cards/*.json")
 for file in files:
     data = json.load(open(file))
     for card in data:
-        self.characters[card["id"]] = card
+        characters[card["id"]] = card
 
-def character(self, id, field=None):
-    if id not in self.characters:
+def character(id, field=None):
+    if id not in characters:
         return None
     if field:
-        return self.characters[id][field]
-    if field not in self.characters[id]:
+        return characters[id][field]
+    if field not in characters[id]:
         return None
     else:
-        return self.characters[id]
+        return characters[id]
