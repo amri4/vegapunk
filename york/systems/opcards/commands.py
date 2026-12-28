@@ -5,4 +5,4 @@ print(character("100100", "atk"))
 print(character("100100"))
 
 def setup(bot):
-    bot.tree.add_command(opcard)
+    bot.tree.add_command()
