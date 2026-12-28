@@ -7,4 +7,4 @@ print(cards.character("100100", "atk"))
 print(cards.character("100100"))
 
 def setup(bot):
-    bot.tree.add_command(give_berries)
+    bot.tree.add_command(opcard)
