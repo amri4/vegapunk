@@ -1,10 +1,10 @@
-from .cards.characters import Cards
+from .cards.characters import character
 
 cards = Cards(bot)
 
-print(cards.character("100100", "name"))
-print(cards.character("100100", "atk"))
-print(cards.character("100100"))
+print(character("100100", "name"))
+print(character("100100", "atk"))
+print(character("100100"))
 
 def setup(bot):
     bot.tree.add_command(opcard)
