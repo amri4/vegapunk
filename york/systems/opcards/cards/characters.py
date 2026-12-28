@@ -1,10 +1,10 @@
 import discord
-import glob
 import json
 
 
 characters = {}
-files = glob.glob("systems/opcards/cards/*.json")
+folder = Path(__file__).parent
+files = list(folder.glob("*.json"))
 for file in files:
     data = json.load(open(file))
     for card in data:
