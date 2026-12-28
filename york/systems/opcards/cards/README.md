@@ -4,32 +4,32 @@
 
 Every card has an 8-character ID consisting of three sections:
 
-"RRCCCCVV"
+"RCCCVV"
 
 Section| Length| Description
-"RR"| 2 characters| Rarity code
-"CCCC"| 4 characters| Character code
+"R"| 1 characters| Rarity code
+"CCC"| 3 characters| Character code
 "VV"| 2 characters| Variant / upgrade code
 
 There are no separators between sections.
 
-## 2. Rarity Code ("RR")
+## 2. Rarity Code ("R")
 
 Identifies the card's rarity.
 
 Code| Rarity
-"01"| Common
-"02"| Uncommon
-"03"| Rare
-"04"| Epic
-"05"| Legendary
-"06"| Mythical
+"1"| Common
+"2"| Uncommon
+"3"| Rare
+"4"| Epic
+"5"| Legendary
+"6"| Mythical
 
 Rarity is also stored separately in the card's JSON data.
 
-## 3. Character Code ("CCCC")
+## 3. Character Code ("CCC")
 
-Every character receives a permanent, unique 4-character Base-36 code.
+Every character receives a permanent, unique 3-character Base-36 code.
 
 Base-36 uses these 36 symbols:
 
@@ -38,11 +38,11 @@ Base-36 uses these 36 symbols:
 Examples:
 
 Character| Code
-Luffy| "0001"
-Zoro| "0002"
-Nami| "0003"
-Sanji| "0004"
-Chopper| "0005"
+Luffy| "001"
+Zoro| "002"
+Nami| "003"
+Sanji| "004"
+Chopper| "005"
 
 Rules:
 
@@ -75,10 +75,10 @@ Rules:
 ## 5. Complete ID Examples
 
 Card| ID
-Common Luffy, base| "01000100"
-Rare Luffy, upgraded| "03000101"
-Legendary Luffy, upgraded| "05000102"
-Common Zoro, base| "01000200"
+Common Luffy, base| "100100"
+Rare Luffy, upgraded| "300101"
+Legendary Luffy, upgraded| "500102"
+Common Zoro, base| "100200"
 
 ## 6. Important Rules
 
@@ -92,10 +92,10 @@ Common Zoro, base| "01000200"
 
 ## 7. ID Decoding
 
-Example: "05000102"
+Example: "500102"
 
-- "05" → Legendary
-- "0001" → Luffy
+- "5" → Legendary
+- "001" → Luffy
 - "02" → Luffy's second upgrade variant
 
-**Final format: "RRCCCCVV"**
+**Final format: "RCCCVV"**
