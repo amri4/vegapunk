@@ -1,4 +1,4 @@
-import .cards.characters import Cards
+from .cards.characters import Cards
 
 cards = Cards(bot)
 
