@@ -16,9 +16,11 @@ print("CHARACTERS:", characters)
 def character(id, field=None):
     if id not in characters:
         return None
-    if field:
-        return characters[id][field]
+    
+    if field is None:
+        return characters[id]
+    
     if field not in characters[id]:
         return None
-    else:
-        return characters[id]
+    
+    return characters[id][field]
