@@ -1,4 +1,3 @@
-import discord
 from pathlib import Path
 import json
 
@@ -10,8 +9,6 @@ for file in files:
     data = json.load(open(file))
     for card in data:
         characters[card["id"]] = card
-print("FILES:", files)
-print("CHARACTERS:", characters)
 
 def character(id, field=None):
     if id not in characters:
