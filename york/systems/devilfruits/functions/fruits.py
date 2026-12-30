@@ -103,6 +103,12 @@ def remove_fruit(fruit_id):
 
 
 def devilfruits_embed(interaction):
+    user_id = interaction.user.id
+    guild_id = interaction.guild.id
+    fruits = member_fruits(user_id, guild_id)
+    
+    if not fruits:
+        description = "You don't own any devil fruits."
     embed = discord.Embed(
         title="🍈 Devil Fruits",
         description=description
