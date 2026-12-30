@@ -1,4 +1,4 @@
- import mycord
+import mycord
 import discord
 
 
