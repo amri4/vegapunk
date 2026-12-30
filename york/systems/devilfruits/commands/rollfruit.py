@@ -3,10 +3,9 @@ import random
 import discord
 from discord import app_commands
 
-from ..functions.fruits import get_fruits
+from ..functions.fruits import get_fruits, add_fruit
 from ..functions.rarity import get_rarity_weight
 
-from ...inventory.functions.inventory import add_item
 from ...berries.functions.berries import (
     get_berries,
     remove_berries
@@ -82,10 +81,11 @@ async def rollfruit(
         ROLL_COST
     )
 
-    add_item(
-        guild_id,
+    add_fruit(
         user_id,
-        fruit_id
+        guild_id,
+        fruit_id,
+        1
     )
 
     await interaction.response.send_message(
