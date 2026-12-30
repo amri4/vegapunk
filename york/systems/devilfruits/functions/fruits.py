@@ -52,6 +52,14 @@ def add_fruit(user_id, guild_id, id, amount):
         )
 
 
+def member_fruits(user_id, guild_id):
+    return db.fetchone(
+        "user_fruits",
+        "user_id = ?, guild_id = ?"
+        (user_id, guild_id)
+    )
+
+
 def get_fruit(fruit_id):
     return db.fetchone(
         "devil_fruits",
