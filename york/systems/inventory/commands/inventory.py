@@ -5,7 +5,7 @@ from ...berries.functions.berries import get_berries
 from ...devilfruits.functions.fruits import member_fruits
 from ...fragments.functions.fragments import get_fragments
 from ..functions.inventory import inventory_embed
-
+from ..view import InventoryView()
 
 @app_commands.command(
     name="inventory",
@@ -18,7 +18,8 @@ async def inventory(
     user_id = interaction.user.id
 
     await interaction.response.send_message(
-        embed=inventory_embed(interaction)
+        embed=inventory_embed(interaction),
+        view=InventoryView()
     )
 
 
