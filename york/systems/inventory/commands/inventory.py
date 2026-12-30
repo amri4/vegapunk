@@ -2,7 +2,7 @@ import discord
 from discord import app_commands
 
 from ...berries.functions.berries import get_berries
-from ...devilfruits.functions.fruits import get_fruit, member_fruits
+from ...devilfruits.functions.fruits import member_fruits
 from ...fragments.functions.fragments import get_fragments
 
 
@@ -25,42 +25,13 @@ async def inventory(
         user_id
     )
 
-    items = get_inventory(
-        guild_id,
-        user_id
-    )
+    fruits = len(member_fruits(user_id, guild_id))
 
     description = (
-        f"<:berries:1550458400800776344> **Berries:** {berries:,}\n 💎 **Fragments:** {fragments:,}\n\n"
+        f"<:berries:1550458400800776344> **Berries:** {berries:,}\n"
+        f"💎 **Fragments:** {fragments:,}\n"
+        f"🍈 **Devil Fruits:** {fruits:,}\n"
     )
-
-    if not items:
-        description += "🎒 Your inventory is empty."
-
-    else:
-        for item in items:
-
-            item_id = item[2]
-            amount = item[3]
-
-            fruit = get_fruit(
-                item_id
-            )
-
-            if fruit is not None:
-
-                fruit_name = fruit[1]
-                fruit_emoji = fruit[2]
-
-                description += (
-                    f"• {fruit_emoji} **{fruit_name}** ×{amount}\n"
-                )
-
-            else:
-
-                description += (
-                    f"• **{item_id}** ×{amount}\n"
-                )
 
     embed = discord.Embed(
         title=(
