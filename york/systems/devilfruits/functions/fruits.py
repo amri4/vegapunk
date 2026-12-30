@@ -1,4 +1,4 @@
-import mycord
+ import mycord
 import discord
 
 
@@ -106,13 +106,21 @@ def devilfruits_embed(interaction):
     user_id = interaction.user.id
     guild_id = interaction.guild.id
     fruits = member_fruits(user_id, guild_id)
+
+    description = ""
     
     if not fruits:
         description = "You don't own any devil fruits."
     else:
-        user_fruits = [
-            for fruit in fruits
-        ]
+        for fruit in fruits:
+            fruit_id = fruit[0]
+            amount = fruit[3]
+            fruit_i = get_fruit(fruit_id)
+            name = fruit_i[1]
+            emoji = fruit_i[2]
+            text = f"• {emoji} **{name}** {amount}\n\n"
+            description += text
+        
     embed = discord.Embed(
         title="🍈 Devil Fruits",
         description=description
