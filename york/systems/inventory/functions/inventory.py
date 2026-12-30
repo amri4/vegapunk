@@ -1,4 +1,5 @@
 import mycord
+import discord
 
 
 db = mycord.DB()
