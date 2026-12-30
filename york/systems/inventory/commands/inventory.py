@@ -2,8 +2,7 @@ import discord
 from discord import app_commands
 
 from ...berries.functions.berries import get_berries
-from ...devilfruits.functions.fruits import get_fruit
-from ..functions.inventory import get_inventory
+from ...devilfruits.functions.fruits import get_fruit, member_fruits
 from ...fragments.functions.fragments import get_fragments
 
 
