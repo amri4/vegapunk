@@ -2,8 +2,8 @@ import mycord
 import discord
 
 from ...berries.functions.berries import get_berries
+from ...devilfruits.functions.fruits import member_fruits
 from ...fragments.functions.fragments import get_fragments
-
 
 
 db = mycord.DB()
