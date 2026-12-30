@@ -14,8 +14,6 @@ from ..view import InventoryView()
 async def inventory(
     interaction: discord.Interaction
 ):
-    guild_id = interaction.guild.id
-    user_id = interaction.user.id
 
     await interaction.response.send_message(
         embed=inventory_embed(interaction),
