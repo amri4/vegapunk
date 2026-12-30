@@ -104,15 +104,21 @@ def remove_fruit(fruit_id):
     )
 
 
-def devilfruits_embed(interaction):
+def devilfruits_embed(interaction, page=0):
     user_id = interaction.user.id
     guild_id = interaction.guild.id
-    fruits = member_fruits(user_id, guild_id)
+    all_fruits = member_fruits(user_id, guild_id)
+
+    start_of_page = page * 15
+    end_of_page = start_of_page + 15
+    fruits = all_fruits[start_of_page:end_of_page]
 
     description = ""
-    
-    if not fruits:
-        description = "You don't own any devil fruits."
+
+    if not all_fruits:
+        description = "You don't own any devil fruits yet."
+    elif not fruits:
+        description = "No fruits on this page."
     else:
         for fruit in fruits:
             fruit_id = fruit[0]
