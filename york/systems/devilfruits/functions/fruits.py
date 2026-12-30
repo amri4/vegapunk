@@ -109,9 +109,10 @@ def devilfruits_embed(interaction):
     
     if not fruits:
         description = "You don't own any devil fruits."
-    user_fruits = [
-        for fruit in fruits
-    ]
+    else:
+        user_fruits = [
+            for fruit in fruits
+        ]
     embed = discord.Embed(
         title="🍈 Devil Fruits",
         description=description
