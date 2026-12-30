@@ -5,9 +5,11 @@ from ..devilfruits.functions.fruits import devilfruits_embed
 class InventoryView(discord.ui.View):
     def __init__(self, user_id):
         super().__init__()
-        select = CategorySelect()
-        self.add_item(select)
         self.user_id = user_id
+        self.page = 0
+        
+        self.add_item(CategorySelect())
+        self.add_item(NextButton())
     
     async def interaction_check(self, interaction: discord.Interaction):
         if interaction.user.id != self.user_id:
@@ -50,3 +52,14 @@ class CategorySelect(discord.ui.Select):
                 embed=devilfruits_embed(interaction),
                 view=self.view
             )
+
+
+#BUTTONS (NEXT AND PREVIOUS)
+class NextButton(discord.ui.button):
+    def __init__(self):
+        super().__init__(
+            label="Next",
+            style=discord.ButtonStyle.primary
+        )
+    async def callback(self, interaction: discord.Interaction):
+        self.view.page += 1
