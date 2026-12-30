@@ -118,7 +118,7 @@ def devilfruits_embed(interaction):
             fruit_i = get_fruit(fruit_id)
             name = fruit_i[1]
             emoji = fruit_i[2]
-            text = f"• {emoji} **{name}** {amount}\n\n"
+            text = f"• {emoji} **{name}** {amount}\n"
             description += text
         
     embed = discord.Embed(
