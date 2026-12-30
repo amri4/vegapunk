@@ -3,10 +3,21 @@ from .functions.inventory import inventory_embed
 from ..devilfruits.functions.fruits import devilfruits_embed
 
 class InventoryView(discord.ui.View):
-    def __init__(self):
+    def __init__(self, user_id):
         super().__init__()
         select = CategorySelect()
         self.add_item(select)
+        self.user_id = user_id
+    
+    async def interaction_check(self, interaction: discord.Interaction):
+        if interaction.user.id != self.user_id:
+            await interaction.response.send_message(
+                "This isn't your inventory",
+                ephemeral=True
+            )
+            return False
+        else:
+            return True
 
 class CategorySelect(discord.ui.Select):
     options = [
