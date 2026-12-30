@@ -3,7 +3,7 @@ import re
 import discord
 from discord import app_commands
 
-from ..functions.fruits import add_fruit
+from ..functions.fruits import new_fruit
 
 
 RARITIES = [
@@ -56,7 +56,7 @@ async def addfruit(
         name
     )
 
-    add_fruit(
+    new_fruit(
         fruit_id,
         name,
         emoji,
