@@ -141,3 +141,33 @@ def remove_item_everywhere(item_id):
         "item_id = ?",
         (item_id,)
     )
+
+
+def inventory_embed(interaction):
+    user_id = interaction.user.id
+    guild_id = interaction.guild.id
+
+    berries = get_berries(
+        guild_id,
+        user_id
+    )
+    fragments = get_fragments(
+        guild_id,
+        user_id
+    )
+
+    fruits = len(member_fruits(user_id, guild_id))
+
+    description = (
+        f"<:berries:1550458400800776344> **Berries:** {berries:,}\n"
+        f"💎 **Fragments:** {fragments:,}\n"
+        f"🍈 **Devil Fruits:** {fruits:,}\n"
+    )
+
+    embed = discord.Embed(
+        title=(
+            f"🎒 {interaction.user.display_name}'s Inventory"
+        ),
+        description=description
+    )
+    return embed
