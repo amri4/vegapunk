@@ -4,7 +4,7 @@ import mycord
 db = mycord.DB()
 
 
-def add_fruit(
+def new_fruit(
     fruit_id,
     name,
     emoji,
