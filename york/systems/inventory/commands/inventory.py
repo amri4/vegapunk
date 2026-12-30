@@ -1,6 +1,8 @@
 import discord
 from discord import app_commands
 
+from utils.error_handler import send_error
+
 from ...berries.functions.berries import get_berries
 from ...devilfruits.functions.fruits import member_fruits
 from ...fragments.functions.fragments import get_fragments
@@ -14,11 +16,14 @@ from ..view import InventoryView
 async def inventory(
     interaction: discord.Interaction
 ):
+    try:
 
-    await interaction.response.send_message(
-        embed=inventory_embed(interaction),
-        view=InventoryView()
-    )
+        await interaction.response.send_message(
+            embed=inventory_embed(interaction),
+            view=InventoryView()
+        )
+    except Exception as error:
+        await send_error(interaction, error)
 
 
 def setup(bot):
