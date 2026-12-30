@@ -26,6 +26,19 @@ def new_fruit(
     )
 
 
+def add_fruit(user_id, guild_id, id, amount):
+    fruits = db.fetchone(
+        "devil_fruits",
+        "id = ?",
+        (id,)
+    )
+    db.insert(
+        "user_fruits",
+        "id, user_id, guild_id, amount",
+        (id, user_id, guild_id, int(amount))
+    )
+
+
 def get_fruit(fruit_id):
     return db.fetchone(
         "devil_fruits",
