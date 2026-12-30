@@ -3,7 +3,6 @@ from discord import app_commands
 
 from utils.error_handler import send_error
 
-from ...devilfruits.functions.fruits import member_fruits
 from ..functions.inventory import inventory_embed
 from ..view import InventoryView
 
