@@ -1,4 +1,5 @@
 import mycord
+import discord
 
 
 db = mycord.DB()
@@ -99,3 +100,11 @@ def remove_fruit(fruit_id):
         "id = ?",
         (fruit_id,)
     )
+
+
+def devilfruits_embed(interaction):
+    embed = discord.Embed(
+        title="🍈 Devil Fruits",
+        description=description
+    )
+    return embed
