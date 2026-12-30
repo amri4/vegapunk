@@ -57,11 +57,13 @@ def add_fruit(user_id, guild_id, id, amount):
 
 
 def member_fruits(user_id, guild_id):
-    return db.fetchall(
-        "user_fruits",
-        "user_id = ?, guild_id = ?",
-        (user_id, guild_id)
-    )
+    fruits = db.fetchall("user_fruits")
+    result = [
+        fruit
+        for fruit in fruits
+        if fruit[1] == user_id and fruit[2] == guild_id
+    ]
+    return result
 
 
 def get_fruit(fruit_id):
