@@ -15,3 +15,10 @@ db.create_table(
     sell_value INTEGER DEFAULT 0
     """
 )
+db.create_table(
+    "user_fruits",
+    """
+    id TEXT PRIMARY KEY,
+    amount INTEGER
+    """
+)
