@@ -18,10 +18,10 @@ db.create_table(
 db.create_table(
     "user_fruits",
     """
-    id TEXT PRIMARY KEY,
+    id TEXT,
     user_id INTEGER,
     guild_id INTEGER,
     amount INTEGER,
-    PRIMARY KEY(user_id, guild_id)
+    PRIMARY KEY(id, user_id, guild_id)
     """
 )
