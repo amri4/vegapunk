@@ -17,7 +17,7 @@ async def inventory(
 
         await interaction.response.send_message(
             embed=inventory_embed(interaction),
-            view=InventoryView()
+            view=InventoryView(interaction.user.id)
         )
     except Exception as error:
         await send_error(interaction, error)
