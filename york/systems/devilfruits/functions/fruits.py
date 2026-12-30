@@ -32,16 +32,19 @@ def add_fruit(user_id, guild_id, id, amount):
         "id = ?",
         (id,)
     )
+    if not fruits:
+        return
+        
     claimed = db.fetchone(
         "user_fruits",
-        "id = ?",
-        (id,)
+        "id = ?, user_id = ?, guild_id = ?",
+        (id, user_id, guild_id)
     )
     if claimed:
         db.update(
             "user_fruits",
             "amount = amount + ?",
-            "user_id = ?, guild_id = ?",
+            "user_id = ? AND guild_id = ?",
             (int(amount), user_id, guild_id)
         )
     else:
@@ -53,9 +56,9 @@ def add_fruit(user_id, guild_id, id, amount):
 
 
 def member_fruits(user_id, guild_id):
-    return db.fetchone(
+    return db.fetchall(
         "user_fruits",
-        "user_id = ?, guild_id = ?"
+        "user_id = ?, guild_id = ?",
         (user_id, guild_id)
     )
 
