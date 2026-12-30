@@ -63,3 +63,7 @@ class NextButton(discord.ui.button):
         )
     async def callback(self, interaction: discord.Interaction):
         self.view.page += 1
+        await interaction.response.edit_message(
+            interaction,
+            devilfruits_embed(interaction, self.view.page)
+        )
