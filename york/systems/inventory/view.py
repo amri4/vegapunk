@@ -1,5 +1,6 @@
 import discord
-from ..functions.inventory import inventory_embed
+from .functions.inventory import inventory_embed
+from ..devilfruits.functions.fruits import devilfruits_embed
 
 class InventoryView(discord.ui.View):
     def __init__(self):
@@ -31,5 +32,10 @@ class CategorySelect(discord.ui.Select):
         if value == "main":
             await interaction.response.edit_message(
                 embed=inventory_embed(interaction),
+                view=self.view
+            )
+        elif value == "devil_fruits":
+            await interaction.response.edit_message(
+                embed=devilfruits_embed(interaction),
                 view=self.view
             )
