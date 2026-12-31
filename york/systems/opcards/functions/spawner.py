@@ -5,7 +5,7 @@ from PIL import Image
 from ..cards.characters import character
 
 file = os.path.dirname(__file__)
-path = os.path.join(file, "..images")
+path = os.path.abspath(os.path.join(file, "..", "images"))
 
 def spawn_embed(card_id):
     card = character(card_id)
@@ -16,4 +16,13 @@ def spawn_embed(card_id):
     
     embed = discord.Embed(
         title="A CHARACTER SPAWNED!"
+    )
+    embed.description = card_description
+    embed.add_field(
+        name="ATK:",
+        value=card_attack
+    )
+    embed.add_field(
+        name="DEF",
+        value=card_defence
     )
