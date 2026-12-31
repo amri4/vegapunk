@@ -1,6 +1,6 @@
 import discord
 from .functions.inventory import inventory_embed
-from ..devilfruits.functions.fruits import devilfruits_embed
+from ..devilfruits.functions.fruits import devilfruits_embed, member_fruits
 
 class InventoryView(discord.ui.View):
     def __init__(self, user_id):
@@ -63,7 +63,38 @@ class NextButton(discord.ui.button):
         )
     async def callback(self, interaction: discord.Interaction):
         self.view.page += 1
+        devilfruits_embed(interaction, self.view.page)
+        all_fruits = member_fruits(
+            interaction.user.id,
+            interaction.guild.id
+        )
+        last_page = (len(all_fruits) - 1) // 15
+
+        if self.view.page == last_page:
+            self.disable = True
         await interaction.response.edit_message(
-            interaction,
-            devilfruits_embed(interaction, self.view.page)
+            embed=devilfruits_embed(interaction, self.view.page),
+            view=self.view
+        )
+
+class PreviousButton(discord.ui.button):
+    def __init__(self):
+        super().__init__(
+            label="Next",
+            style=discord.ButtonStyle.primary
+        )
+    async def callback(self, interaction: discord.Interaction):
+        self.view.page += 1
+        devilfruits_embed(interaction, self.view.page)
+        all_fruits = member_fruits(
+            interaction.user.id,
+            interaction.guild.id
+        )
+        last_page = (len(all_fruits) - 1) // 15
+
+        if self.view.page == last_page:
+            self.disable = True
+        await interaction.response.edit_message(
+            embed=devilfruits_embed(interaction, self.view.page),
+            view=self.view
         )
