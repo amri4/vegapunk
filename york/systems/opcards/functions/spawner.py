@@ -21,15 +21,10 @@ def spawn_embed(card_id):
     blurred_image = discord.File(buffer, filename="mystery.png")
    
     card = character(card_id)
-    card_name = card["name"]
-    card_description = card["description"]
-    card_attack = card["atk"]
-    card_defence = card["def"]
     
     embed = discord.Embed(
         title="A CHARACTER SPAWNED!"
     )
-    embed.description = card_description
     embed.add_field(
         name="ATK:",
         value=card_attack
@@ -41,3 +36,31 @@ def spawn_embed(card_id):
     embed.set_image(url="attachment://mystery.png")
 
     return embed
+
+
+def reveal_embed(card_id):
+    card = character(card_id)
+    card_name = card["name"]
+    card_description = card["description"]
+    card_attack = card["atk"]
+    card_defence = card["def"]
+
+    image_file = f"{card_id}.png"
+    image_path = os.path.join(path, image_file)
+    image = Image.open(image_path)
+    norm_image = discord.File(filename="character.png")
+
+    embed = discord.Embed(
+        title=card_name,
+        description="No info"
+    )
+    embed.description = description
+    embed.add_field(
+        name="ATK:",
+        value=card_attack
+    )
+    embed.add_field(
+        name="DEF:",
+        value=card_defence
+    )
+    
