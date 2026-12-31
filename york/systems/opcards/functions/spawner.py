@@ -2,6 +2,7 @@ import discord
 import os
 from PIL import Image, ImageFilter
 from io import BytesIO
+import requests
 
 from ..cards.characters import character
 
