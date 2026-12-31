@@ -4,6 +4,7 @@
         "name": "Monkey D. Luffy",
         "description": null,
         "atk": 100,
-        "def": 80
+        "def": 80,
+        "image": null
     }
 ]
