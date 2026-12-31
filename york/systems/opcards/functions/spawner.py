@@ -12,6 +12,7 @@ def spawn_embed(card_id):
     image_path = os.path.join(path, image_file)
     image = Image.open(image_path)
     blurred_image = ImageFilter.GaussianBlur(radius=15)
+    blurred_image = image.filter(blurred_image)
    
     card = character(card_id)
     card_name = card["name"]
