@@ -2,11 +2,14 @@
 
 def spawn_embed(card_id):
     character = character(card_id)
-    name = character(card_id, "name")
-    description = character(card_id, "description")
-    attack = character(card_id, "atk")
-    defence = character(card_id, "def")
+    card_name = character(card_id, "name")
+    card_description = character(card_id, "description")
+    card_attack = character(card_id, "atk")
+    card_defence = character(card_id, "def")
     
     embed = discord.Embed(
-        title=
+        title="A CHARACTER SPAWNED!"
+    )
+    embed.add_field(
+        name=""
     )
