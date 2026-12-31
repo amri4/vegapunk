@@ -1,15 +1,19 @@
- from ..cards.characters import character
+import discord
+import os
+from PIL import Image
+
+from ..cards.characters import character
+
+file = os.path.dirname(__file__)
+path = os.path.join(file, "..images")
 
 def spawn_embed(card_id):
-    character = character(card_id)
-    card_name = character(card_id, "name")
-    card_description = character(card_id, "description")
-    card_attack = character(card_id, "atk")
-    card_defence = character(card_id, "def")
+    card = character(card_id)
+    card_name = card["name"]
+    card_description = card["description"]
+    card_attack = card["atk"]
+    card_defence = card["def"]
     
     embed = discord.Embed(
         title="A CHARACTER SPAWNED!"
-    )
-    embed.add_field(
-        name=""
     )
