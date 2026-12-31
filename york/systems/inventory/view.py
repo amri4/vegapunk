@@ -58,7 +58,7 @@ class CategorySelect(discord.ui.Select):
 
 
 #BUTTONS (NEXT AND PREVIOUS)
-class NextButton(discord.ui.button):
+class NextButton(discord.ui.Button):
     def __init__(self):
         super().__init__(
             emoji="▶️",
@@ -81,7 +81,7 @@ class NextButton(discord.ui.button):
             view=self.view
         )
 
-class PreviousButton(discord.ui.button):
+class PreviousButton(discord.ui.Button):
     def __init__(self):
         super().__init__(
             emoji="◀️",
@@ -89,7 +89,7 @@ class PreviousButton(discord.ui.button):
         )
         self.disabled = True
     async def callback(self, interaction: discord.Interaction):
-        self.view.page -= 1
+        if self.view.page >= 0 self.view.page -= 1
         all_fruits = member_fruits(
             interaction.user.id,
             interaction.guild.id
