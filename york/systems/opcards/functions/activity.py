@@ -14,3 +14,8 @@ def track_activity(guild_id, user_id):
         return True
     else:
         return False
+
+
+def reset_activity(guild_id):
+    activity[guild_id]["messages"] = 0
+    activity[guild_id]["members"].clear()
