@@ -7,7 +7,7 @@ db.create_table(
     """
     user_id INTEGER,
     guild_id INTEGER,
-    card_id TEXT
+    card_id TEXT,
     PRIMARY KEY (user_id, guild_id, card_id)
     """
 )
