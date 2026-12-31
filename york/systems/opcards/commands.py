@@ -1,6 +1,5 @@
 import discord
 from discord import app_commands
-from .cards.characters import character
 from .functions.spawner import spawn_embed, reveal_embed
 
 cards = app_commands.Group(
