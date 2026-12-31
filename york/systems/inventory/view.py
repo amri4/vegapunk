@@ -66,7 +66,6 @@ class NextButton(discord.ui.button):
         )
     async def callback(self, interaction: discord.Interaction):
         self.view.page += 1
-        devilfruits_embed(interaction, self.view.page)
         all_fruits = member_fruits(
             interaction.user.id,
             interaction.guild.id
@@ -87,18 +86,18 @@ class PreviousButton(discord.ui.button):
         super().__init__(
             emoji="◀️",
             style=discord.ButtonStyle.primary
+            self.disabled = True
         )
     async def callback(self, interaction: discord.Interaction):
         self.view.page -= 1
-        devilfruits_embed(interaction, self.view.page)
         all_fruits = member_fruits(
             interaction.user.id,
             interaction.guild.id
         )
         if self.view.page == 0:
-            self.disable = True
+            self.disabled = True
         if self.view.next_button.disabled != False:
-            self.view.next_button.disable = False
+            self.view.next_button.disabled = False
         await interaction.response.edit_message(
             embed=devilfruits_embed(interaction, self.view.page),
             view=self.view
