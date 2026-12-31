@@ -9,7 +9,10 @@ class InventoryView(discord.ui.View):
         self.page = 0
         
         self.add_item(CategorySelect())
-        self.add_item(NextButton())
+        self.next_button = NextButton()
+        self.add_item(self.next_button)
+        self.previous_button = PreviousButton()
+        self.add_item(self.previous_button)
     
     async def interaction_check(self, interaction: discord.Interaction):
         if interaction.user.id != self.user_id:
@@ -58,7 +61,7 @@ class CategorySelect(discord.ui.Select):
 class NextButton(discord.ui.button):
     def __init__(self):
         super().__init__(
-            label="Next",
+            emoji="▶️",
             style=discord.ButtonStyle.primary
         )
     async def callback(self, interaction: discord.Interaction):
@@ -71,7 +74,9 @@ class NextButton(discord.ui.button):
         last_page = (len(all_fruits) - 1) // 15
 
         if self.view.page == last_page:
-            self.disable = True
+            self.disabled = True
+        if self.previous_button.disabled != False:
+            self.previous_button.disabled = False
         await interaction.response.edit_message(
             embed=devilfruits_embed(interaction, self.view.page),
             view=self.view
@@ -80,20 +85,20 @@ class NextButton(discord.ui.button):
 class PreviousButton(discord.ui.button):
     def __init__(self):
         super().__init__(
-            label="Next",
+            emoji="◀️",
             style=discord.ButtonStyle.primary
         )
     async def callback(self, interaction: discord.Interaction):
-        self.view.page += 1
+        self.view.page -= 1
         devilfruits_embed(interaction, self.view.page)
         all_fruits = member_fruits(
             interaction.user.id,
             interaction.guild.id
         )
-        last_page = (len(all_fruits) - 1) // 15
-
-        if self.view.page == last_page:
+        if self.view.page == 0:
             self.disable = True
+        if self.next_button.disabled != False:
+            self.next_button.disable = False
         await interaction.response.edit_message(
             embed=devilfruits_embed(interaction, self.view.page),
             view=self.view
