@@ -9,6 +9,7 @@ path = os.path.abspath(os.path.join(file, "..", "images"))
 
 def spawn_embed(card_id):
     image_path = os.path.join(path, card_id, ".png")
+   
     card = character(card_id)
     card_name = card["name"]
     card_description = card["description"]
