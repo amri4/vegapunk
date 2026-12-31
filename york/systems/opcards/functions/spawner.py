@@ -19,9 +19,7 @@ def spawn_embed(card_id):
     blurred_image.save(buffer, format="PNG")
     buffer.seek(0)
     blurred_image = discord.File(buffer, filename="mystery.png")
-   
-    card = character(card_id)
-    
+       
     embed = discord.Embed(
         title="A CHARACTER SPAWNED!"
     )
@@ -43,8 +41,7 @@ def reveal_embed(card_id):
     norm_image = discord.File(image_path, filename="character.png")
 
     embed = discord.Embed(
-        title=card_name,
-        description="No info"
+        title=card_name
     )
     embed.description = card_description
     embed.add_field(
