@@ -75,8 +75,8 @@ class NextButton(discord.ui.button):
 
         if self.view.page == last_page:
             self.disabled = True
-        if self.previous_button.disabled != False:
-            self.previous_button.disabled = False
+        if self.view.previous_button.disabled != False:
+            self.view.previous_button.disabled = False
         await interaction.response.edit_message(
             embed=devilfruits_embed(interaction, self.view.page),
             view=self.view
@@ -97,8 +97,8 @@ class PreviousButton(discord.ui.button):
         )
         if self.view.page == 0:
             self.disable = True
-        if self.next_button.disabled != False:
-            self.next_button.disable = False
+        if self.view.next_button.disabled != False:
+            self.view.next_button.disable = False
         await interaction.response.edit_message(
             embed=devilfruits_embed(interaction, self.view.page),
             view=self.view
