@@ -58,7 +58,7 @@ class CategorySelect(discord.ui.Select):
 
 
 #BUTTONS (NEXT AND PREVIOUS)
-@discord.ui.button()
+class NextButton(discord.ui.button):
     def __init__(self):
         super().__init__(
             emoji="▶️",
@@ -81,7 +81,7 @@ class CategorySelect(discord.ui.Select):
             view=self.view
         )
 
-@discord.ui.button()
+class PreviousButton(discord.ui.button):
     def __init__(self):
         super().__init__(
             emoji="◀️",
