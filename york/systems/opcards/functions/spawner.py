@@ -1,6 +1,6 @@
 import discord
 import os
-from PIL import Image
+from PIL import Image, ImageFilter
 
 from ..cards.characters import character
 
@@ -11,6 +11,7 @@ def spawn_embed(card_id):
     image_file = f"{card_id}.png"
     image_path = os.path.join(path, image_file)
     image = Image.open(image_path)
+    blurred_image = ImageFilter.GaussianBlur(radius=15)
    
     card = character(card_id)
     card_name = card["name"]
