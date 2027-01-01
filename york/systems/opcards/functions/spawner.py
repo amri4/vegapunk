@@ -5,8 +5,11 @@ from ..cards.characters import character
 
 def spawn_embed(card_id):
     card = character(card_id)
+
+    embed = discord.Embed()
+    embed.set_image(url=card["image"])
     
-    return f"Can you guess the name of this character?\n{card['image']}"
+    return embed, f"Can you guess the name of this character?"
 
 
 def reveal_embed(card_id, user):
