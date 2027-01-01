@@ -30,7 +30,7 @@ async def opcard(
     
         if choices.value == "blurred":
             embed, text = spawn_embed(card)
-            view = GuessView(card_id)
+            view = GuessView(card)
             spawned_message = await interaction.response.send_message(
                 content=text,
                 embed=embed,
