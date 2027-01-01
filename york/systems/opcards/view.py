@@ -41,7 +41,7 @@ class GuessModal(discord.ui.Modal):
         self.add_item(self.guess)
 
     async def on_submit(self, interaction: discord.Interaction):
-        if self.guess_view.claimed == True:
+        if self.guess_view.claimed:
             await interaction.response.send_message("This card has already been claimed", ephemeral=True)
             return
             
