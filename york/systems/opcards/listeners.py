@@ -17,7 +17,7 @@ async def on_message(message: discord.Message):
     if active:
         card = random_character()
         embed, text, view = spawn_embed(card)
-        message.channel.send(
+        await message.channel.send(
             content=text,
             embed=embed,
             view=view
