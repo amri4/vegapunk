@@ -6,7 +6,7 @@ from .functions.spawner import reveal_card
 
 class GuessView(discord.ui.View):
     def __init__(self, card_id):
-        super().__init__()
+        super().__init__(timeout=300)
         self.card_id = card_id
         self.add_item(GuessButton(self.card_id))
 
