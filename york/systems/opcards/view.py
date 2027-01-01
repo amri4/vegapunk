@@ -66,12 +66,12 @@ class GuessModal(discord.ui.Modal):
 
 
         if guess_normalized in accepted_names:
+            self.guess_view.claimed = True
             await interaction.response.defer(ephemeral=True)
             self.guess_view.children[0].disabled = True
-            self.guess_view.claimed = True
             to_collection = add_card(interaction.user.id, interaction.guild.id, self.card_id)
             if not to_collection:
-                await interaction.response.send_message("You already own that card.")
+                await interaction.followup.send("You already own that card.")
                 return
             await self.message.edit(content=reveal_card(self.card_id, interaction.user), view=self.guess_view)
         else:
