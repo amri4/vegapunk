@@ -1,6 +1,5 @@
 import discord
-import random
-from .functions.activity import track_activity
+from .functions.activity import track_activity, reset_activity
 from .functions.spawner import spawn_embed
 from .cards.characters import random_character
 
@@ -22,6 +21,7 @@ async def on_message(message: discord.Message):
             embed=embed,
             view=view
         )
+        reset_activity(guild_id)
 
 
 def setup(bot):
