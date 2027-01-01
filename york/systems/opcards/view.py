@@ -14,7 +14,7 @@ class GuessView(discord.ui.View):
         
     async def on_timeout(self):
         for item in self.children:
-            item.disable = True
+            item.disabled = True
         await self.message.edit(view=None)
 
 class GuessButton(discord.ui.Button):
@@ -43,6 +43,8 @@ class GuessModal(discord.ui.Modal):
     async def on_submit(self, interaction: discord.Interaction):
         if self.guess_view.claimed == True:
             await interaction.response.send_message("This card has already been claimed", ephemeral=True)
+            return
+            
         guess_normalized = self.guess.value.lower().strip()
         card_name = character(self.card_id, "name").lower().strip()
 
@@ -56,8 +58,8 @@ class GuessModal(discord.ui.Modal):
         if guess_normalized == card_name:
             await interaction.response.defer(ephemeral=True)
             self.guess_view.children[0].disabled = True
-            await self.message.edit(content=reveal_card(self.card_id, interaction.user), view=self.guess_view)
             self.guess_view.claimed = True
+            await self.message.edit(content=reveal_card(self.card_id, interaction.user), view=self.guess_view)
         else:
             await interaction.response.send_message(wrong_guess, ephemeral=True)
         
