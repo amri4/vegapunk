@@ -16,7 +16,6 @@ def spawn_embed(card_id):
 def reveal_embed(card_id, user):
     card = character(card_id)
     card_name = card["name"]
-    card_description = card["description"]
     card_attack = card["atk"]
     card_defence = card["def"]
 
