@@ -42,8 +42,8 @@ class GuessModal(discord.ui.Modal):
 
 
         if guess_normalized == card_name:
-            await interaction.response.edit_message(content=reveal_card(self.card_id, interaction.user))
             self.view.children[0].disabled = True
+            await interaction.response.edit_message(content=reveal_card(self.card_id, interaction.user))
         else:
             await interaction.response.send_message(wrong_guess, ephemeral=True)
         
