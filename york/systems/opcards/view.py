@@ -4,17 +4,26 @@ from .cards.characters import character
 from .functions.spawner import reveal_card
 
 
-wrong_guess = random.choice([
-    "Wrong guess amigo, try again.",
-    "BAHAHA, WRONNGG!",
-    f"Seriously? `{self.guess.value}`?"
-])
+class GuessView(discord.ui.View):
+    def __init__(self, card_id):
+        super().__init__()
+        self.card_id = card_id
+        self.add_item(GuessButton(self.card_id))
+
+class GuessButton(discord.ui.Button):
+    def __init__(self, card_id):
+        super().__init__()
+        self.card_id = card_id
+    async def callback(self, interaction: discord.Interaction):
+        modal = GuessModal(self.card_id)
+        await interaction.response.send_modal(modal)
+
 
 class GuessModal(discord.ui.Modal):
     def __init__(self, card_id):
         super().__init__(title="Guess the character")
         self.card_id = card_id
-    
+        
         self.guess = discord.ui.TextInput(
             label="Character name",
             placeholder="Enter your guess..."
@@ -25,8 +34,15 @@ class GuessModal(discord.ui.Modal):
         guess_normalized = self.guess.value.lower().strip()
         card_name = character(self.card_id, "name").lower().strip()
 
+        wrong_guess = random.choice([
+            "Wrong guess amigo, try again.",
+            "BAHAHA, WRONNGG!",
+            f"Seriously? `{self.guess.value}`?"
+        ])
+
+
         if guess_normalized == card_name:
-            await interaction.response.edit_message(reveal_card(self.card_id, interaction.user))
+            await interaction.response.edit_message(content=reveal_card(self.card_id, interaction.user))
         else:
             await interaction.response.send_message(wrong_guess)
         
