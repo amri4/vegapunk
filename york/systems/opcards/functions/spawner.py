@@ -1,10 +1,11 @@
 import discord
 
 from ..cards.characters import character
+from ..view import GuessView()
 
 
 def spawn_embed(card_id):
-    card = character(card_id)
+    view = GuessView(card_id)
 
     embed = discord.Embed()
     embed.set_image(url=card["image"])
