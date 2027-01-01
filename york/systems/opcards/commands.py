@@ -23,7 +23,7 @@ async def opcard(
     choices: app_commands.Choice[str]
 ):
     try:
-        card = 100100
+        card = "100100"
     
         if choices.value == "blurred":
             embed = spawn_embed(card)
