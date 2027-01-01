@@ -1,5 +1,6 @@
 import discord
 import random
+import string
 from .cards.characters import character
 from .functions.spawner import reveal_card
 
@@ -47,9 +48,10 @@ class GuessModal(discord.ui.Modal):
         if self.guess_view.claimed:
             await interaction.response.send_message("This card has already been claimed", ephemeral=True)
             return
-            
-        guess_normalized = self.guess.value.lower().strip()
-        card_name = character(self.card_id, "name").lower().strip()
+
+        translator = str.maketrans("", "", string.punctuation)
+        guess_normalized = self.guess.value.lower().translate(translator).strip()
+        card_name = character(self.card_id, "name").lower().translate(translator).strip()
 
         wrong_guess = random.choice([
             "Wrong guess amigo, try again.",
@@ -58,7 +60,7 @@ class GuessModal(discord.ui.Modal):
         ])
 
 
-        if guess_normalized == card_name:
+        if guess_normalized in card_name:
             await interaction.response.defer(ephemeral=True)
             self.guess_view.children[0].disabled = True
             self.guess_view.claimed = True
