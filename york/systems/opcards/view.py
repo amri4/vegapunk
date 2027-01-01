@@ -52,6 +52,10 @@ class GuessModal(discord.ui.Modal):
         translator = str.maketrans("", "", string.punctuation)
         guess_normalized = self.guess.value.lower().translate(translator).strip()
         card_name = character(self.card_id, "name").lower().translate(translator).strip()
+        card_aliases = character(self.card_id, "aliases") or []
+        accepted_names = [card_name]
+        accepted_names.extend(card_aliases)
+        accepted_names = [name.lower().translate(translator).strip() for name in accepted_names]
 
         wrong_guess = random.choice([
             "Wrong guess amigo, try again.",
@@ -60,7 +64,7 @@ class GuessModal(discord.ui.Modal):
         ])
 
 
-        if guess_normalized in card_name:
+        if guess_normalized in accepted_names:
             await interaction.response.defer(ephemeral=True)
             self.guess_view.children[0].disabled = True
             self.guess_view.claimed = True
