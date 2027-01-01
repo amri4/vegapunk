@@ -6,7 +6,8 @@ from ..cards.characters import character
 def spawn_embed(card_id):
     card = character(card_id)
     embed = discord.Embed(
-        title="A CHARACTER SPAWNED!"
+        title="A CHARACTER SPAWNED!",
+        description="Can you guess the name of this character?"
     )
     embed.set_image(url=card["image"])
 
