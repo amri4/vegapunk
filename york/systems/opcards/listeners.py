@@ -2,6 +2,7 @@ import discord
 from .functions.activity import track_activity, reset_activity
 from .functions.spawner import spawn_embed
 from .cards.characters import random_character
+from .view import GuessView
 
 
 async def on_message(message: discord.Message):
@@ -15,7 +16,8 @@ async def on_message(message: discord.Message):
 
     if active:
         card = random_character()
-        embed, text, view = spawn_embed(card)
+        embed, text = spawn_embed(card)
+        view = GuessView(card_id)
         spawned_message = await message.channel.send(
             content=text,
             embed=embed,
