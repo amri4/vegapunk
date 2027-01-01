@@ -26,11 +26,11 @@ async def opcard(
         card = "100100"
     
         if choices.value == "blurred":
-            embed = spawn_embed(card)
-            await interaction.response.send_message(embed=embed)
+            message = spawn_embed(card)
+            await interaction.response.send_message(message)
         elif choices.value == "normal":
-            embed = reveal_embed(card)
-            await interaction.response.send_message(embed=embed)
+            message = reveal_embed(card)
+            await interaction.response.send_message(message)
     except Exception as error:
         await send_error(interaction, error)
 
