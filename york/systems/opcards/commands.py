@@ -1,7 +1,10 @@
 import discord
 from utils.error_handler import send_error
 from discord import app_commands
-from .functions.spawner import spawn_embed, reveal_embed
+from .functions.spawner import spawn_embed, reveal_card
+from .cards.characters import random_character
+from .view import GuessView
+
 
 cards = app_commands.Group(
     name="cards",
@@ -23,11 +26,17 @@ async def opcard(
     choices: app_commands.Choice[str]
 ):
     try:
-        card = "100100"
+        card = random_character()
     
         if choices.value == "blurred":
             embed, text = spawn_embed(card)
-            await interaction.response.send_message(text, embed=embed)
+            view = GuessView(card_id)
+            spawned_message = await interaction.response.send_message(
+                content=text,
+                embed=embed,
+                view=view
+            )
+            view.message = spawned_message
         elif choices.value == "normal":
             message = reveal_embed(card, interaction.user)
             await interaction.response.send_message(message)
