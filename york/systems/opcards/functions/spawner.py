@@ -10,7 +10,7 @@ def spawn_embed(card_id):
     embed.set_image(url=card["image"])
     text = f"Can you guess the name of this character?"
     
-    return embed, text, view
+    return embed, text
 
 
 def reveal_card(card_id, user):
