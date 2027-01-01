@@ -2,8 +2,6 @@ import discord
 
 from ..cards.characters import character
 
-file = os.path.dirname(__file__)
-path = os.path.abspath(os.path.join(file, "..", "images"))
 
 def spawn_embed(card_id):
     card = character(card_id)
