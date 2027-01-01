@@ -2,6 +2,7 @@ import discord
 import random
 from .functions.activity import track_activity
 from .cards.characters import random_character
+from .view import GuessView()
 
 async def on_message(message: discord.Message):
     if message.author.bot:
