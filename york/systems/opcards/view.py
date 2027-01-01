@@ -7,7 +7,7 @@ from .functions.spawner import reveal_card
 wrong_guess = random.choice(
     "Wrong guess amigo, try again.",
     "BAHAHA, WRONNGG!",
-    f"Seriously? "
+    f"Seriously? `{self.guess.value}`?"
 )
 
 class GuessModal(discord.ui.Modal):
