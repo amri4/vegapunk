@@ -13,7 +13,7 @@ def spawn_embed(card_id):
     return embed, text
 
 
-def reveal_embed(card_id, user):
+def reveal_card(card_id, user):
     card = character(card_id)
     card_name = card["name"]
     card_attack = card["atk"]
