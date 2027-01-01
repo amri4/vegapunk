@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import random
 
 
 characters = {}
@@ -21,3 +22,6 @@ def character(id, field=None):
         return None
     
     return characters[id][field]
+
+def random_character():
+    return random.choice(list(characters.keys()))
