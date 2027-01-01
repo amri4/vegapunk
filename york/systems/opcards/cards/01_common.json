@@ -2,6 +2,7 @@
     {
         "id": "100100",
         "name": "Monkey D. Luffy",
+        "aliases": ["Luffy", "Straw Hat"],
         "description": null,
         "atk": 100,
         "def": 95,
@@ -10,6 +11,7 @@
     {
         "id": "100200",
         "name": "Roronoa Zoro",
+        "aliases": ["Moss Head"],
         "description": null,
         "atk": 90,
         "def": 70,
