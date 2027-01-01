@@ -9,6 +9,11 @@ class GuessView(discord.ui.View):
         super().__init__(timeout=300)
         self.card_id = card_id
         self.add_item(GuessButton(self.card_id))
+        self.message = None
+    async def on_timeout(self):
+        for item in self.children:
+            item.disable = True
+        await self.message.edit(view=None)
 
 class GuessButton(discord.ui.Button):
     def __init__(self, card_id):
