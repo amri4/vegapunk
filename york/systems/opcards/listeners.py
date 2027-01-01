@@ -16,11 +16,12 @@ async def on_message(message: discord.Message):
     if active:
         card = random_character()
         embed, text, view = spawn_embed(card)
-        await message.channel.send(
+        spawned_message = await message.channel.send(
             content=text,
             embed=embed,
             view=view
         )
+        view.message = spawned_message
         reset_activity(guild_id)
 
 
