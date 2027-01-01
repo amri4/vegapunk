@@ -1,4 +1,5 @@
 import discord
+from utils.error_handler import send_error
 from discord import app_commands
 from .functions.spawner import spawn_embed, reveal_embed
 
@@ -21,14 +22,17 @@ async def opcard(
     interaction: discord.Interaction, 
     choices: app_commands.Choice[str]
 ):
-    card = 100100
+    try:
+        card = 100100
     
-    if choices.value == "blurred":
-        embed = spawn_embed(card)
-        await interaction.response.send_message(embed=embed)
-    elif choices.value == "normal":
-        embed = reveal_embed(card)
-        await interaction.response.send_message(embed=embed)
+        if choices.value == "blurred":
+            embed = spawn_embed(card)
+            await interaction.response.send_message(embed=embed)
+        elif choices.value == "normal":
+            embed = reveal_embed(card)
+            await interaction.response.send_message(embed=embed)
+    except Exception as error:
+        await send_error(interaction, error)
 
 def setup(bot):
     bot.tree.add_command(cards)
