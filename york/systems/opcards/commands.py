@@ -29,7 +29,7 @@ async def opcard(
             message = spawn_embed(card)
             await interaction.response.send_message(message)
         elif choices.value == "normal":
-            message = reveal_embed(card)
+            message = reveal_embed(card, interaction.user)
             await interaction.response.send_message(message)
     except Exception as error:
         await send_error(interaction, error)
