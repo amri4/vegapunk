@@ -1,6 +1,7 @@
 import discord
 import random
 from .functions.activity import track_activity
+from .cards.characters import random_character
 
 async def on_message(message: discord.Message):
     if message.author.bot:
@@ -12,6 +13,7 @@ async def on_message(message: discord.Message):
     active = track_activity(guild_id, user_id)
 
     if active:
+        card = random_character()
 
 
 def setup(bot):
