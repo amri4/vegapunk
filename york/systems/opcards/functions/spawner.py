@@ -1,10 +1,11 @@
 import discord
 
 from ..cards.characters import character
-from ..view import GuessView()
+from ..view import GuessView
 
 
 def spawn_embed(card_id):
+    card = character(card_id)
     view = GuessView(card_id)
 
     embed = discord.Embed()
@@ -20,4 +21,4 @@ def reveal_card(card_id, user):
     card_attack = card["atk"]
     card_defence = card["def"]
 
-    return f"{user.mention} guessed the  character correctly and claimed `#{card["id"]} {card_name} ATK:{card_attack}, DEF:{card_defence}'!"
+    return f"{user.mention} guessed the  character correctly and claimed `#{card['id']} {card_name} ATK:{card_attack}, DEF:{card_defence}'!"
