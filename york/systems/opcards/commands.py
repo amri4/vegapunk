@@ -24,10 +24,10 @@ async def opcard(
     card = 100100
     
     if choices.value == "blurred":
-        embed, image = spawn_embed(card)
+        embed = spawn_embed(card)
         await interaction.response.send_message(embed=embed)
     elif choices.value == "normal":
-        embed, image = reveal_embed(card)
+        embed = reveal_embed(card)
         await interaction.response.send_message(embed=embed)
 
 def setup(bot):
