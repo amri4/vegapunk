@@ -3,6 +3,7 @@ import random
 import string
 from .cards.characters import character
 from .functions.spawner import reveal_card
+from .functions.functions import add_card
 
 
 class GuessView(discord.ui.View):
@@ -68,6 +69,10 @@ class GuessModal(discord.ui.Modal):
             await interaction.response.defer(ephemeral=True)
             self.guess_view.children[0].disabled = True
             self.guess_view.claimed = True
+            to_collection = add_card(interaction.user.id, interaction.guild.id, self.card_id)
+            if not to_collection:
+                await interaction.response.send_message("You already own that card.")
+                return
             await self.message.edit(content=reveal_card(self.card_id, interaction.user), view=self.guess_view)
         else:
             await interaction.response.send_message(wrong_guess, ephemeral=True)
