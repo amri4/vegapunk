@@ -19,7 +19,10 @@ class GuessView(discord.ui.View):
 
 class GuessButton(discord.ui.Button):
     def __init__(self, card_id):
-        super().__init__()
+        super().__init__(
+            label="Guess",
+            style=discord.ButtonStyle.primary
+        )
         self.card_id = card_id
     async def callback(self, interaction: discord.Interaction):
         message = interaction.message
