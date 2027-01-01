@@ -15,14 +15,17 @@ class GuessButton(discord.ui.Button):
         super().__init__()
         self.card_id = card_id
     async def callback(self, interaction: discord.Interaction):
-        modal = GuessModal(self.card_id)
+        message = interaction.message
+        modal = GuessModal(self.card_id, self.view, message)
         await interaction.response.send_modal(modal)
 
 
 class GuessModal(discord.ui.Modal):
-    def __init__(self, card_id):
+    def __init__(self, card_id, view, message):
         super().__init__(title="Guess the character")
         self.card_id = card_id
+        self.guess_view = view
+        self.message = message
         
         self.guess = discord.ui.TextInput(
             label="Character name",
@@ -42,8 +45,9 @@ class GuessModal(discord.ui.Modal):
 
 
         if guess_normalized == card_name:
-            self.view.children[0].disabled = True
-            await interaction.response.edit_message(content=reveal_card(self.card_id, interaction.user))
+            await interaction.response.defer(ephemeral=True)
+            self.guess_view.children[0].disabled = True
+            await self.message.edit(content=reveal_card(self.card_id, interaction.user), view=self.guess_view)
         else:
             await interaction.response.send_message(wrong_guess, ephemeral=True)
         
