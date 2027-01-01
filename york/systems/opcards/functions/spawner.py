@@ -16,4 +16,4 @@ def reveal_embed(card_id, user):
     card_attack = card["atk"]
     card_defence = card["def"]
 
-    return f"{user.mention} guessed the  character correctly and claimed **{card_name}**!\n**"
+    return f"{user.mention} guessed the  character correctly and claimed **{card_name}**!"
