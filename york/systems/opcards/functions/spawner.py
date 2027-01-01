@@ -8,8 +8,9 @@ def spawn_embed(card_id):
 
     embed = discord.Embed()
     embed.set_image(url=card["image"])
+    text = f"Can you guess the name of this character?"
     
-    return embed, f"Can you guess the name of this character?"
+    return embed, text
 
 
 def reveal_embed(card_id, user):
