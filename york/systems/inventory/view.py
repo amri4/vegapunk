@@ -102,7 +102,7 @@ class CategorySelect(discord.ui.Select):
                 interaction.user.id,
                 interaction.guild.id
             )
-            interaction.response.edit_message(
+            await interaction.response.edit_message(
                 embed=embed,
                 view=self.view
             )
