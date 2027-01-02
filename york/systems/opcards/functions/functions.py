@@ -39,6 +39,9 @@ def collection_embed(user_id, guild_id):
         card_id = card[2]
         description += f"• `#{card_id}` **{card_name}**\n\n"
 
+    if cards is None:
+        description = "You haven't collected any cards yet!"
+        
     return discord.Embed(
         title="One Piece Card Collection",
         description=description
