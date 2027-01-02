@@ -31,8 +31,15 @@ def add_card(user_id, guild_id, card_id):
 
 def collection_embed(user_id, guild_id):
     cards = member_cards(user_id, guild_id)
-   
-    embed = discord.Embed(title="One Piece Card Collection")
-
+    description = ""
+    
     for card in cards:
         card_i = character(card[2])
+        card_name = card_i["name"]
+        card_id = card[2]
+        description += f"• `#{card_id}` **{card_name}**\n\n"
+
+    embed = discord.Embed(
+        title="One Piece Card Collection",
+        description=description
+    )
