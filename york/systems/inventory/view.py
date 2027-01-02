@@ -1,6 +1,7 @@
 import discord
 from .functions.inventory import inventory_embed
 from ..devilfruits.functions.fruits import devilfruits_embed, member_fruits
+from ..opcards.functions.functions import collection_embed
 
 class InventoryView(discord.ui.View):
     def __init__(self, user_id, guild_id):
@@ -40,6 +41,12 @@ class CategorySelect(discord.ui.Select):
             emoji="🏠",
             value="main",
             description="main inventory"
+        ),
+        discord.SelectOption(
+            label="OP Cards",
+            emoji="🃏",
+            value="op_cards",
+            description="One Piece Card Collection"
         ),
         discord.SelectOption(
             label="DevilFruits",
@@ -82,6 +89,21 @@ class CategorySelect(discord.ui.Select):
            
             await interaction.response.edit_message(
                 embed=devilfruits_embed(interaction),
+                view=self.view
+            )
+        elif value == "op_cards":
+            if self.view.previous_button in self.view.children:
+                self.view.remove_item(self.view.previous_button)
+            if self.view.next_button in self.view.children:
+                self.view.remove_item(self.view.next_button)
+
+            self.view.page = 0
+            embed = collection_embed(
+                interaction.user.id,
+                interaction.guild.id
+            )
+            interaction.response.edit_message(
+                embed=embed,
                 view=self.view
             )
 
