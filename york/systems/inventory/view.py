@@ -55,6 +55,11 @@ class CategorySelect(discord.ui.Select):
         value = self.values[0]
 
         if value == "main":
+            if self.view.previous_button in self.view.children:
+                self.view.remove_item(self.view.previous_button)
+            if self.view.next_button in self.view.children:
+                self.view.remove_item(self.view.next_button)
+            
             await interaction.response.edit_message(
                 embed=inventory_embed(interaction),
                 view=self.view
@@ -71,10 +76,9 @@ class CategorySelect(discord.ui.Select):
                 interaction.user.id,
                 interaction.guild.id
             )
-            last_page = (len(all_fruits) - 1) // 15
+            last_page = (len(fruits) - 1) // 15
             self.view.previous_button.disabled = True
-            if last_page == 0:
-                self.view.next_button.disabled = True
+            self.view.next_button.disabled = last_page == 0
            
             await interaction.response.edit_message(
                 embed=devilfruits_embed(interaction),
