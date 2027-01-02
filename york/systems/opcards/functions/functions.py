@@ -39,7 +39,7 @@ def collection_embed(user_id, guild_id):
         card_id = card[2]
         description += f"• `#{card_id}` **{card_name}**\n\n"
 
-    embed = discord.Embed(
+    return embed = discord.Embed(
         title="One Piece Card Collection",
         description=description
     )
