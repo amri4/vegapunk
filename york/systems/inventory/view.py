@@ -10,12 +10,12 @@ class InventoryView(discord.ui.View):
         
         self.add_item(CategorySelect())
         
+        self.previous_button = PreviousButton()
+        self.add_item(self.previous_button)
+      
         self.next_button = NextButton()
         self.add_item(self.next_button)
         
-        self.previous_button = PreviousButton()
-        self.add_item(self.previous_button)
-
         all_fruits = member_fruits(
             user_id,
             guild_id
