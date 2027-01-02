@@ -66,6 +66,15 @@ class CategorySelect(discord.ui.Select):
                 self.view.add_item(self.view.previous_button)
             if self.view.next_button not in self.view.children:
                 self.view.add_item(self.view.next_button)
+
+            fruits = member_fruits(
+                interaction.user.id,
+                interaction.guild.id
+            )
+            last_page = (len(all_fruits) - 1) // 15
+            self.view.previous_button.disabled = True
+            if last_page == 0:
+                self.view.next_button.disabled = True
            
             await interaction.response.edit_message(
                 embed=devilfruits_embed(interaction),
