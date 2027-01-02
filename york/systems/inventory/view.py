@@ -11,10 +11,7 @@ class InventoryView(discord.ui.View):
         self.add_item(CategorySelect())
         
         self.previous_button = PreviousButton()
-        self.add_item(self.previous_button)
-      
         self.next_button = NextButton()
-        self.add_item(self.next_button)
         
         all_fruits = member_fruits(
             user_id,
@@ -64,6 +61,12 @@ class CategorySelect(discord.ui.Select):
             )
         elif value == "devil_fruits":
             self.view.page = 0
+           
+            if self.view.previous_button not in self.view.children:
+                self.view.add_item(self.view.previous_button)
+            if self.view.next_button not in self.view.children:
+                self.view.add_item(self.view.next_button)
+           
             await interaction.response.edit_message(
                 embed=devilfruits_embed(interaction),
                 view=self.view
