@@ -1,5 +1,6 @@
 import discord
 import mycord
+from ..cards.characters import character
 
 db = mycord.DB()
 
@@ -26,3 +27,12 @@ def add_card(user_id, guild_id, card_id):
             "user_id, guild_id, card_id",
             (user_id, guild_id, card_id)
         )
+
+
+def collection_embed(user_id, guild_id):
+    cards = member_cards(user_id, guild_id)
+   
+    embed = discord.Embed(title="One Piece Card Collection")
+
+    for card in cards:
+        card_i = character(card[2])
